@@ -76,6 +76,8 @@ a:hover {
   font-family: var(--font-heading);
   font-weight: 700;
   color: #fff;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 .navbar-brand .icon {
@@ -117,6 +119,8 @@ a:hover {
   border: none;
   font-family: var(--font-body);
   font-size: 0.95rem;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 .btn-primary {
@@ -376,6 +380,10 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   z-index: 1000;
   animation: fadeIn 0.3s ease-out;
+}
+
+.modal-overlay * {
+  pointer-events: auto;
 }
 
 .modal-content {

@@ -16,9 +16,17 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    const res = await api.post('/auth/login', { email, password });
-    localStorage.setItem('user', JSON.stringify(res.data));
-    setUser(res.data);
+    console.log('AuthContext login called with:', { email, password });
+    try {
+      const res = await api.post('/auth/login', { email, password });
+      console.log('Login API response:', res.data);
+      localStorage.setItem('user', JSON.stringify(res.data));
+      setUser(res.data);
+      return res.data;
+    } catch (error) {
+      console.error('AuthContext login error:', error);
+      throw error;
+    }
   };
 
   const register = async (name, email, password) => {

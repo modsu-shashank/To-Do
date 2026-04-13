@@ -10,6 +10,10 @@ const Dashboard = () => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
+
+  // Debug user state
+  console.log('Dashboard - Current user:', user);
+  console.log('Dashboard - User in localStorage:', JSON.parse(localStorage.getItem('user')));
   
   // Filter & Sort State
   const [filters, setFilters] = useState({
@@ -44,12 +48,14 @@ const Dashboard = () => {
       });
     } catch (error) {
       console.error('Failed to fetch tasks', error);
+      alert('Failed to fetch tasks: ' + (error.response?.data?.message || error.message));
     } finally {
       setLoading(false);
     }
   }, [pagination.page, filters]);
 
   useEffect(() => {
+    console.log('Dashboard component mounted/updated', { user: user?.name });
     fetchTasks();
   }, [fetchTasks]);
 
@@ -59,12 +65,25 @@ const Dashboard = () => {
   };
 
   const handleAddSubmit = async (taskData) => {
+    console.log('Creating task with data:', taskData);
+    
+    // Check if user is authenticated
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.token) {
+      alert('Please login to create tasks');
+      return;
+    }
+    
     try {
-      await api.post('/tasks', taskData);
+      const response = await api.post('/tasks', taskData);
+      console.log('Task created successfully:', response.data);
       setIsModalOpen(false);
       fetchTasks();
+      alert('Task created successfully!');
     } catch (error) {
       console.error('Failed to create task', error);
+      console.error('Error response:', error.response?.data);
+      alert('Failed to create task: ' + (error.response?.data?.message || error.message));
     }
   };
 
@@ -76,6 +95,7 @@ const Dashboard = () => {
       fetchTasks();
     } catch (error) {
       console.error('Failed to update task', error);
+      alert('Failed to update task: ' + (error.response?.data?.message || error.message));
     }
   };
 
@@ -86,6 +106,7 @@ const Dashboard = () => {
         fetchTasks();
       } catch (error) {
         console.error('Failed to delete task', error);
+        alert('Failed to delete task: ' + (error.response?.data?.message || error.message));
       }
     }
   };
@@ -96,6 +117,7 @@ const Dashboard = () => {
   };
 
   const openFormForNew = () => {
+    console.log('Add New Task clicked');
     setEditingTask(null);
     setIsModalOpen(true);
   };

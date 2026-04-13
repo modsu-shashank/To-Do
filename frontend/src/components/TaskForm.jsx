@@ -28,6 +28,7 @@ const TaskForm = ({ currentTask, onSubmit, onCancel }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    console.log('TaskForm submitting:', formData);
     onSubmit(formData);
   };
 

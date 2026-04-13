@@ -15,10 +15,15 @@ const Login = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    console.log('Login form submitted with:', { email, password });
     try {
-      await login(email, password);
+      console.log('Attempting login...');
+      const response = await login(email, password);
+      console.log('Login successful:', response);
       navigate('/');
     } catch (err) {
+      console.error('Login error:', err);
+      console.error('Error response:', err.response?.data);
       setError(err.response?.data?.message || 'Login failed');
     }
   };

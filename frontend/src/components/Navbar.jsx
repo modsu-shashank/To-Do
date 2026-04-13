@@ -12,10 +12,16 @@ const Navbar = () => {
     navigate('/login');
   };
 
+  const handleBrandClick = (e) => {
+    e.preventDefault();
+    console.log('TaskMaster clicked');
+    navigate('/');
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand" onClick={handleBrandClick}>
           <CheckSquare className="icon" />
           <span>TaskMaster</span>
         </Link>
